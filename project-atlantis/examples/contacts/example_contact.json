@@ -1,0 +1,9 @@
+{
+  "name": "Dr. Example Name",
+  "role": "Course Instructor - Computer Networks",
+  "info": "Office 204 - Office hours Monday",
+  "links": {
+    "email": "example@mans.edu.eg",
+    "whatsapp": "https://wa.me/201000000000"
+  }
+}

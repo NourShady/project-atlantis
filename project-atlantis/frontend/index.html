@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0E1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Project Atlantis — Study Materials Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            hud: {
+              bg: '#0E1117',
+              card: '#161B26',
+              border: 'rgba(255,255,255,0.08)',
+              cyan: '#22D3EE',
+              amber: '#F59E0B',
+              emerald: '#10B981',
+              coral: '#F43F5E',
+              purple: '#A78BFA'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #0E1117;
+      color: #E6EDF3;
+      font-family: 'Cairo', sans-serif;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(22, 27, 38, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .checker-dark {
+      background-color: #0B0E14;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    .checker-light {
+      background-color: #F3F4F6;
+      background-image:
+        linear-gradient(45deg, #E5E7EB 25%, transparent 25%),
+        linear-gradient(-45deg, #E5E7EB 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E5E7EB 75%),
+        linear-gradient(-45deg, transparent 75%, #E5E7EB 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    .readme-body h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #22D3EE;
+      margin-bottom: 0.45rem;
+    }
+
+    .readme-body h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #10B981;
+      margin: 0.7rem 0 0.3rem;
+    }
+
+    .readme-body h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #F59E0B;
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    .readme-body p {
+      margin-bottom: 0.5rem;
+      line-height: 1.75;
+      color: #CBD5E1;
+    }
+
+    .readme-body ul {
+      list-style: disc;
+      padding-inline-start: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #CBD5E1;
+    }
+
+    .readme-body ol {
+      list-style: decimal;
+      padding-inline-start: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #CBD5E1;
+    }
+
+    .readme-body li {
+      margin-bottom: 0.2rem;
+    }
+
+    .readme-body a {
+      color: #22D3EE;
+      text-decoration: underline;
+    }
+
+    .readme-body blockquote {
+      border-inline-start: 3px solid rgba(34, 211, 238, 0.5);
+      padding-inline-start: 0.85rem;
+      margin: 0.55rem 0;
+      color: #94A3B8;
+    }
+
+    .readme-body hr {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 0.75rem 0;
+    }
+
+    .readme-body code {
+      background: #0B0E14;
+      color: #F59E0B;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+    }
+
+    .readme-body pre {
+      background: #0B0E14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      overflow-x: auto;
+      margin: 0.55rem 0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .readme-body pre code {
+      background: transparent;
+      color: #E2E8F0;
+      padding: 0;
+      font-size: 0.8rem;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.45);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dir-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+
+      header {
+        padding-top: env(safe-area-inset-top);
+        height: calc(4rem + env(safe-area-inset-top));
+      }
+
+      #sidebar {
+        top: calc(4rem + env(safe-area-inset-top));
+        height: calc(100vh - 4rem - env(safe-area-inset-top));
+        padding-bottom: calc(70px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+        height: calc(64px + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        background: rgba(14, 17, 23, 0.92);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .mobile-bottom-nav button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 100%;
+        color: #94A3B8;
+        font-size: 10px;
+        font-weight: 600;
+        transition: color 0.15s ease, transform 0.1s ease;
+      }
+
+      .mobile-bottom-nav button:active {
+        transform: scale(0.92);
+      }
+
+      .mobile-bottom-nav button.active {
+        color: #22D3EE;
+      }
+
+      .glass-card[data-open-folder]:active,
+      .glass-card[data-open-file]:active {
+        transform: scale(0.98);
+      }
+
+      #toast {
+        bottom: calc(78px + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <header
+    class="sticky top-0 z-40 glass-card border-x-0 border-t-0 px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button id="mobileMenuBtn"
+        class="md:hidden p-2 rounded-xl border border-white/10 hover:border-cyan-400/50 text-slate-300 shrink-0"
+        aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div
+          class="w-9 h-9 rounded-xl bg-cyan-400/10 border border-cyan-400/40 flex items-center justify-center shrink-0 glow-cyan">
+          <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="brandTitle" class="font-bold tracking-wide text-sm sm:text-base text-white truncate">PROJECT
+              ATLANTIS</span>
+            <span id="statusBadge"
+              class="hidden lg:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 whitespace-nowrap dir-ltr">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              R2 · HTTPS
+            </span>
+          </div>
+          <p class="hidden sm:block text-[11px] font-mono text-slate-400 dir-ltr truncate">FCI · Mansoura University</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-3">
+      <div class="relative w-full">
+        <svg class="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 pointer-events-none start-3" fill="none"
+          stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
+        </svg>
+        <input id="globalSearch" type="text" placeholder="Search courses, files, READMEs, contacts..."
+          class="w-full ps-9 pe-14 py-2 rounded-xl bg-[#0B0E14]/90 border border-white/10 focus:border-cyan-400/60 focus:outline-none text-sm text-white placeholder-slate-500 transition" />
+        <button id="clearSearchBtn"
+          class="hidden absolute top-1/2 -translate-y-1/2 end-2.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300 hover:bg-white/20">ESC</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <nav class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-[#0B0E14]/80 border border-white/10">
+        <button id="tabMaterials"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-cyan-400/15 text-cyan-300 border border-cyan-400/40">Files</button>
+        <button id="tabContacts"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white border border-transparent">Contacts</button>
+      </nav>
+
+      <button id="syncBtn"
+        class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#0B0E14]/90 border border-emerald-500/30 hover:border-emerald-400 text-emerald-300 transition whitespace-nowrap"
+        title="Sync R2">
+        ↻ Sync
+      </button>
+
+      <button id="langToggleBtn"
+        class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#0B0E14]/90 border border-white/15 hover:border-cyan-400/50 text-cyan-300 transition whitespace-nowrap">
+        عربي
+      </button>
+
+      <button id="headerProfileBtn"
+        class="p-1 rounded-xl bg-gradient-to-br from-cyan-400/20 to-amber-400/20 border border-cyan-400/40 hover:border-cyan-300 transition flex items-center gap-2 pe-2.5"
+        aria-label="Profile">
+        <span
+          class="w-7 h-7 rounded-lg bg-[#0B0E14] flex items-center justify-center text-[11px] font-mono font-bold text-cyan-300">NS</span>
+        <span class="hidden xl:inline text-xs font-semibold text-white">Hackoro</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lg:hidden px-3 sm:px-4 pt-3 space-y-2.5">
+    <div class="relative w-full">
+      <svg class="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 pointer-events-none start-3" fill="none"
+        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
+      </svg>
+      <input id="globalSearchMobile" type="text" placeholder="Search courses, files, READMEs, contacts..."
+        class="w-full ps-9 pe-4 py-2 rounded-xl bg-[#0B0E14]/90 border border-white/10 focus:border-cyan-400/60 focus:outline-none text-sm text-white placeholder-slate-500" />
+    </div>
+    <div class="hidden sm:grid sm:grid-cols-2 lg:hidden gap-1.5 p-1 rounded-xl bg-[#0B0E14]/85 border border-white/10">
+      <button id="tabMaterialsMobile"
+        class="py-2 rounded-lg text-xs font-semibold transition bg-cyan-400/15 text-cyan-300 border border-cyan-400/40">Files</button>
+      <button id="tabContactsMobile"
+        class="py-2 rounded-lg text-xs font-semibold transition text-slate-400 border border-transparent">Contacts</button>
+    </div>
+  </div>
+
+  <div class="flex-1 flex relative max-w-[1600px] w-full mx-auto">
+    <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black/65 backdrop-blur-[2px] z-30 md:hidden"></div>
+
+    <aside id="sidebar"
+      class="fixed md:sticky top-16 start-0 z-40 md:z-10 h-[calc(100vh-4rem)] w-72 shrink-0 glass-card border-y-0 border-s-0 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-200">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+          </svg>
+          <span id="sidebarTreeTitle" class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">R2
+            Bucket Tree</span>
+        </div>
+        <button id="collapseSidebarBtn"
+          class="hidden md:inline-flex text-xs font-mono text-slate-400 hover:text-cyan-300 px-1.5 py-0.5 rounded hover:bg-white/5">Hide</button>
+        <button id="closeDrawerBtn" class="md:hidden p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="treeContainer" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm"></div>
+
+      <div class="p-3 border-t border-white/10 bg-[#0B0E14]/60 space-y-3">
+        <div>
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+            <span id="storageLabel">R2 Free Tier</span>
+            <span id="storageValue" class="text-cyan-300 dir-ltr">0 B / 10 GB</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="storageBar"
+              class="h-full w-[1%] rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300">
+            </div>
+          </div>
+        </div>
+
+        <button id="sidebarProfileCard"
+          class="w-full text-start p-2.5 rounded-xl bg-[#161B26]/90 border border-white/10 hover:border-cyan-400/50 transition flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/25 to-amber-400/20 border border-cyan-400/40 flex items-center justify-center font-mono font-bold text-sm text-cyan-200 shrink-0">
+            NS</div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-white truncate">Nour Shady (Hackoro)</p>
+            <p id="sidebarOwnerRole" class="text-[11px] text-slate-400 truncate">CS & AI · Mansoura Univ.</p>
+          </div>
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 p-3 sm:p-4 lg:p-6">
+      <div id="explorerView" class="space-y-4 sm:space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <button id="reopenSidebarBtn"
+              class="hidden p-2 rounded-xl glass-card text-slate-300 hover:text-cyan-300 shrink-0" title="Show Tree">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <button id="upFolderBtn"
+              class="hidden p-2 rounded-xl glass-card text-slate-300 hover:text-cyan-300 shrink-0" title="Up">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <div id="breadcrumb"
+              class="flex items-center flex-wrap gap-1.5 text-xs sm:text-sm font-mono bg-[#0B0E14]/75 border border-white/10 rounded-xl px-3 py-2 w-full sm:w-auto dir-ltr">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="itemCountBadge"
+              class="text-xs font-mono text-slate-300 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10"></span>
+            <div class="flex items-center p-1 rounded-lg bg-[#0B0E14]/80 border border-white/10">
+              <button id="gridViewBtn" class="p-1.5 rounded bg-cyan-400/15 text-cyan-300" title="Grid View">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+                </svg>
+              </button>
+              <button id="listViewBtn" class="p-1.5 rounded text-slate-400 hover:text-white" title="List View">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="readmeBanner" class="hidden glass-card rounded-2xl p-4 sm:p-5 border-s-4 border-s-cyan-400">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span
+                class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 dir-ltr">README.md</span>
+              <span id="readmeAutoNote" class="text-xs text-slate-400">Auto-rendered from current folder</span>
+            </div>
+            <button id="toggleReadmeBtn" class="text-xs font-mono text-slate-400 hover:text-cyan-300">Collapse</button>
+          </div>
+          <div id="readmeContent" class="readme-body text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+
+        <div id="searchSummary"
+          class="hidden items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-cyan-400/10 border border-cyan-400/30 text-sm">
+          <span class="text-cyan-200"><span id="searchPrefix">Showing results for</span> <strong id="searchTermDisplay"
+              class="font-mono text-white"></strong></span>
+          <button id="resetSearchBtn" class="text-xs font-mono text-cyan-300 hover:underline shrink-0">Clear</button>
+        </div>
+
+        <div id="itemsContainer"></div>
+      </div>
+
+      <div id="contactsView" class="hidden space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="contactsHeading" class="text-xl font-bold text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H4v-2a4 4 0 0 1 3-3.87m9-4a4 4 0 1 0-8 0 4 4 0 0 0 8 0zm6 0a3 3 0 1 1-6 0" />
+              </svg>
+              <span>Contacts Directory</span>
+            </h2>
+            <p class="text-xs font-mono text-slate-400 mt-1 dir-ltr">YOUR_BUCKET_NAME / contacts / *.json</p>
+          </div>
+          <span id="contactsCountBadge"
+            class="text-xs font-mono text-slate-300 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10"></span>
+        </div>
+        <div id="contactsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button id="bnavFiles" type="button" class="active">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+      </svg>
+      <span id="bnavFilesLabel">Files</span>
+    </button>
+    <button id="bnavTree" type="button">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+      </svg>
+      <span id="bnavTreeLabel">Tree</span>
+    </button>
+    <button id="bnavSearch" type="button">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
+      </svg>
+      <span id="bnavSearchLabel">Search</span>
+    </button>
+    <button id="bnavContacts" type="button">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H4v-2a4 4 0 0 1 3-3.87m9-4a4 4 0 1 0-8 0 4 4 0 0 0 8 0z" />
+      </svg>
+      <span id="bnavContactsLabel">Contacts</span>
+    </button>
+  </nav>
+
+  <div id="previewModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div
+      class="glass-card w-full max-w-5xl max-h-[92vh] rounded-2xl border border-white/15 flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-3 bg-[#0B0E14]/90">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="modalTypeBadge" class="px-2 py-0.5 rounded text-[11px] font-mono uppercase shrink-0"></span>
+            <h3 id="modalFileName" class="text-sm sm:text-base font-semibold text-white truncate"></h3>
+          </div>
+          <p id="modalFilePath" class="text-[11px] font-mono text-slate-400 truncate mt-0.5 dir-ltr"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalCopyBtn"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">Copy
+            URL</button>
+          <a id="modalOpenRaw" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border border-cyan-400/40">Open</a>
+          <button id="closePreviewBtn" class="p-2 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white"
+            aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="modalBody" class="flex-1 overflow-y-auto p-3 sm:p-6 bg-[#0E1117]/95"></div>
+    </div>
+  </div>
+
+  <div id="contactModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div
+      class="glass-card w-full max-w-3xl max-h-[90vh] rounded-2xl border border-white/15 flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-[#0B0E14]/90">
+        <div class="flex items-center gap-2">
+          <span
+            class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">JSON</span>
+          <h3 id="contactModalFile" class="text-sm font-mono text-white dir-ltr"></h3>
+        </div>
+        <button id="closeContactBtn" class="p-2 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="contactModalBody"
+        class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#0E1117]/95"></div>
+    </div>
+  </div>
+
+  <div id="profileModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-2xl border border-cyan-400/30 overflow-hidden shadow-2xl glow-cyan">
+      <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-[#0B0E14]/90">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span id="profileModalTag" class="text-xs font-mono text-cyan-300 uppercase tracking-wider">Creator
+            Profile</span>
+        </div>
+        <button id="closeProfileBtn" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="profileModalBody" class="p-5 sm:p-6 space-y-5 bg-[#0E1117]/95"></div>
+    </div>
+  </div>
+
+  <div id="toast"
+    class="hidden fixed bottom-5 start-1/2 -translate-x-1/2 sm:start-auto sm:translate-x-0 sm:end-5 z-50 px-4 py-2.5 rounded-xl glass-card border-cyan-400/40 text-xs font-mono text-cyan-200 shadow-lg whitespace-nowrap">
+  </div>
+
+  <script>
+    const API_BASE = "https://your-worker.your-subdomain.workers.dev";
+    const BUCKET_NAME = "YOUR_BUCKET_NAME";
+
+    const OWNER = {
+      name: "Nour Shady",
+      handle: "Hackoro",
+      initials: "NS",
+      github: "https://github.com/NourShady",
+      portfolio: "https://nourshady.github.io",
+      email: "mailto:example@mans.edu.eg"
+    };
+
+    const I18N = {
+      en: {
+        files: "Files",
+        contacts: "Contacts",
+        treeShort: "Tree",
+        searchShort: "Search",
+        toggleLang: "عربي",
+        sync: "↻ Sync",
+        searchPlaceholder: "Search courses, files, READMEs, contacts...",
+        treeTitle: "R2 Bucket Tree",
+        hide: "Hide",
+        storage: "R2 Free Tier",
+        ownerRole: "CS & AI · Mansoura Univ.",
+        readmeAuto: "Auto-rendered from current folder",
+        collapse: "Collapse",
+        expand: "Expand",
+        searchPrefix: "Showing results for",
+        clear: "Clear",
+        itemsSingular: "item",
+        itemsPlural: "items",
+        sectionTag: "SECTION",
+        folderTag: "FOLDER",
+        preview: "Preview",
+        loading: "Syncing with Cloudflare R2...",
+        errorTitle: "Could not reach Cloudflare Worker API",
+        retry: "Retry",
+        emptyBucket: "No files uploaded yet in R2",
+        emptyHint: "Upload course folders inside content/ and JSON files inside contacts/ in your YOUR_BUCKET_NAME bucket, then click Sync.",
+        noItems: "No folders or files match this view.",
+        contactsTitle: "Contacts Directory",
+        noContacts: "No contacts found.",
+        rawJson: "Inspect JSON",
+        copyUrl: "Copy URL",
+        open: "Open",
+        copied: "Copied file URL",
+        copyFailed: "Copy failed",
+        download: "Download",
+        loadFailed: "Failed to load file.",
+        gridBg: "Grid BG",
+        reset: "Reset",
+        pptxNote: "PPTX files cannot be rendered natively in the browser without an external viewer. Download or open it directly.",
+        creatorTag: "Creator Profile",
+        creatorBio: "CS & AI student at Faculty of Computers & Information, Mansoura University. Building fast, zero-cost academic portals, interactive study guides, and clean developer tools under the Hackoro identity.",
+        uniLabel: "Faculty of Computers & Information · Mansoura University",
+        roleLabel: "CS & AI Student · Creator of Project Atlantis"
+      },
+      ar: {
+        files: "الملفات",
+        contacts: "التواصل",
+        treeShort: "الشجرة",
+        searchShort: "بحث",
+        toggleLang: "EN",
+        sync: "↻ تحديث",
+        searchPlaceholder: "ابحث في المقررات أو الملفات أو README أو جهات الاتصال...",
+        treeTitle: "شجرة ملفات R2",
+        hide: "إخفاء",
+        storage: "الباقة المجانية R2",
+        ownerRole: "علوم حاسب وذكاء اصطناعي · المنصورة",
+        readmeAuto: "يُعرض تلقائيًا من المجلد الحالي",
+        collapse: "طي",
+        expand: "عرض",
+        searchPrefix: "نتائج البحث عن",
+        clear: "مسح",
+        itemsSingular: "عنصر",
+        itemsPlural: "عناصر",
+        sectionTag: "قسم",
+        folderTag: "مجلد",
+        preview: "معاينة",
+        loading: "جارٍ المزامنة مع Cloudflare R2...",
+        errorTitle: "تعذر الاتصال بـ Cloudflare Worker API",
+        retry: "إعادة المحاولة",
+        emptyBucket: "لا توجد ملفات مرفوعة حاليًا على R2",
+        emptyHint: "ارفع مجلدات المواد داخل content/ وملفات JSON داخل contacts/ في الـ Bucket (YOUR_BUCKET_NAME)، ثم اضغط تحديث.",
+        noItems: "لا توجد مجلدات أو ملفات مطابقة.",
+        contactsTitle: "دليل التواصل",
+        noContacts: "لا توجد جهات اتصال.",
+        rawJson: "عرض JSON",
+        copyUrl: "نسخ الرابط",
+        open: "فتح",
+        copied: "تم نسخ رابط الملف",
+        copyFailed: "تعذر النسخ",
+        download: "تحميل",
+        loadFailed: "تعذر تحميل الملف.",
+        gridBg: "خلفية الشبكة",
+        reset: "إعادة",
+        pptxNote: "ملفات PPTX لا تُعرض مباشرة داخل المتصفح. يمكنك تحميلها أو فتحها مباشرة.",
+        creatorTag: "ملف المطور",
+        creatorBio: "طالب علوم حاسب وذكاء اصطناعي بكلية الحاسبات والمعلومات جامعة المنصورة. مهتم ببناء منصات دراسية سريعة ومجانية بالكامل وأدوات برمجية عملية تحت اسم Hackoro.",
+        uniLabel: "كلية الحاسبات والمعلومات · جامعة المنصورة",
+        roleLabel: "طالب CS & AI · مؤسس Project Atlantis"
+      }
+    };
+
+    const state = {
+      lang: "en",
+      activeTab: "materials",
+      tree: { name: "content", type: "folder", path: "content", readme: null, children: [] },
+      contacts: [],
+      loading: true,
+      error: null,
+      currentPath: "content",
+      expandedPaths: new Set(["content"]),
+      viewMode: "grid",
+      searchQuery: "",
+      readmeCollapsed: false,
+      svgZoom: 1,
+      svgLightBg: false
+    };
+
+    const EXT_META = {
+      pdf: { label: "PDF", color: "text-emerald-300", bg: "bg-emerald-500/10", border: "border-emerald-500/30" },
+      pptx: { label: "PPTX", color: "text-amber-300", bg: "bg-amber-500/10", border: "border-amber-500/30" },
+      ppt: { label: "PPT", color: "text-amber-300", bg: "bg-amber-500/10", border: "border-amber-500/30" },
+      svg: { label: "SVG", color: "text-purple-300", bg: "bg-purple-500/10", border: "border-purple-500/30" },
+      png: { label: "PNG", color: "text-cyan-300", bg: "bg-cyan-500/10", border: "border-cyan-500/30" },
+      jpg: { label: "JPG", color: "text-cyan-300", bg: "bg-cyan-500/10", border: "border-cyan-500/30" },
+      jpeg: { label: "JPG", color: "text-cyan-300", bg: "bg-cyan-500/10", border: "border-cyan-500/30" },
+      webp: { label: "WEBP", color: "text-cyan-300", bg: "bg-cyan-500/10", border: "border-cyan-500/30" },
+      gif: { label: "GIF", color: "text-cyan-300", bg: "bg-cyan-500/10", border: "border-cyan-500/30" },
+      mp4: { label: "MP4", color: "text-rose-300", bg: "bg-rose-500/10", border: "border-rose-500/30" },
+      webm: { label: "WEBM", color: "text-rose-300", bg: "bg-rose-500/10", border: "border-rose-500/30" },
+      mov: { label: "MOV", color: "text-rose-300", bg: "bg-rose-500/10", border: "border-rose-500/30" },
+      md: { label: "MD", color: "text-sky-300", bg: "bg-sky-500/10", border: "border-sky-500/30" },
+      other: { label: "FILE", color: "text-slate-300", bg: "bg-slate-500/10", border: "border-slate-500/30" }
+    };
+
+    const ROOT_SENTINEL = { atlantis: true, root: true };
+
+    function pushNavState() {
+      history.pushState(
+        { atlantis: true, tab: state.activeTab, path: state.currentPath },
+        ""
+      );
+    }
+
+    function handleInAppBack() {
+      if (!document.getElementById("previewModal").classList.contains("hidden")) {
+        closePreviewModal();
+        return true;
+      }
+      if (!document.getElementById("contactModal").classList.contains("hidden")) {
+        document.getElementById("contactModal").classList.add("hidden");
+        return true;
+      }
+      if (!document.getElementById("profileModal").classList.contains("hidden")) {
+        document.getElementById("profileModal").classList.add("hidden");
+        return true;
+      }
+      if (document.getElementById("sidebar").dataset.open === "1") {
+        closeMobileDrawer();
+        return true;
+      }
+      if (state.searchQuery.trim()) {
+        state.searchQuery = "";
+        syncSearchInputs("");
+        renderAll();
+        return true;
+      }
+      if (state.activeTab === "contacts") {
+        state.activeTab = "materials";
+        updateTabsUI();
+        renderAll();
+        return true;
+      }
+      if (state.currentPath && state.currentPath !== "content") {
+        const parts = state.currentPath.split("/");
+        parts.pop();
+        state.currentPath = parts.join("/") || "content";
+        renderAll();
+        return true;
+      }
+      return false;
+    }
+
+    function initHistoryGuard() {
+      history.replaceState(ROOT_SENTINEL, "");
+      history.pushState({ atlantis: true, tab: state.activeTab, path: state.currentPath }, "");
+
+      window.addEventListener("popstate", () => {
+        const handled = handleInAppBack();
+        if (handled) {
+          history.pushState({ atlantis: true, tab: state.activeTab, path: state.currentPath }, "");
+        }
+      });
+    }
+
+    function t(key) {
+      return I18N[state.lang][key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getExt(name) {
+      const idx = name.lastIndexOf(".");
+      return idx >= 0 ? name.slice(idx + 1).toLowerCase() : "";
+    }
+
+    function inferFileType(name, declared) {
+      if (declared && declared !== "other") return declared;
+      const ext = getExt(name);
+      if (ext === "pdf") return "pdf";
+      if (ext === "pptx" || ext === "ppt") return "pptx";
+      if (ext === "svg") return "svg";
+      if (["png", "jpg", "jpeg", "webp", "gif", "bmp", "avif"].includes(ext)) return "image";
+      if (["mp4", "webm", "mov", "mkv"].includes(ext)) return "video";
+      if (ext === "md" || ext === "markdown") return "md";
+      return "other";
+    }
+
+    function formatSize(bytes) {
+      if (typeof bytes !== "number" || isNaN(bytes)) return "";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+    }
+
+    function formatDate(d) {
+      if (!d) return "";
+      const dt = new Date(d);
+      if (isNaN(dt.getTime())) return "";
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function resolveUrl(url) {
+      if (!url) return "#";
+      if (url.startsWith("http://") || url.startsWith("https://")) return url;
+      return `${API_BASE}${url.startsWith("/") ? "" : "/"}${url}`;
+    }
+
+    function sanitizeHref(raw) {
+      const val = String(raw || "").trim();
+      if (/^(https?:|mailto:|tel:)/i.test(val)) return val;
+      return "#";
+    }
+
+    function normalizeContactLink(channel, value) {
+      const key = String(channel || "").toLowerCase();
+      const val = String(value || "").trim();
+      if (!val) return "#";
+      if (/^(https?:|mailto:|tel:)/i.test(val)) return val;
+      if (key === "email") return `mailto:${val}`;
+      if (key === "phone") return `tel:${val.replace(/\s+/g, "")}`;
+      if (key === "whatsapp") {
+        const digits = val.replace(/\D/g, "");
+        return digits ? `https://wa.me/${digits}` : "#";
+      }
+      if (key === "telegram") {
+        const handle = val.replace(/^@/, "");
+        return handle ? `https://t.me/${handle}` : "#";
+      }
+      return "#";
+    }
+
+    function pickText(val) {
+      if (!val) return "";
+      if (typeof val === "string") return val;
+      if (typeof val === "object") return val[state.lang] || val.en || val.ar || "";
+      return String(val);
+    }
+
+    function parseMarkdown(md) {
+      const safe = escapeHtml(md);
+      const lines = safe.split(/\r?\n/);
+      let html = "";
+      let listType = null;
+      let inCode = false;
+      let codeLines = [];
+
+      const closeList = () => {
+        if (listType) {
+          html += `</${listType}>`;
+          listType = null;
+        }
+      };
+
+      const inline = s => s
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+
+        if (trimmed.startsWith("```")) {
+          if (inCode) {
+            html += `<pre><code>${codeLines.join("\n")}</code></pre>`;
+            codeLines = [];
+            inCode = false;
+          } else {
+            closeList();
+            inCode = true;
+          }
+          continue;
+        }
+
+        if (inCode) {
+          codeLines.push(line);
+          continue;
+        }
+
+        if (!trimmed) {
+          closeList();
+          continue;
+        }
+
+        if (/^---+$/.test(trimmed)) {
+          closeList();
+          html += "<hr />";
+        } else if (trimmed.startsWith("### ")) {
+          closeList();
+          html += `<h3>${inline(trimmed.slice(4))}</h3>`;
+        } else if (trimmed.startsWith("## ")) {
+          closeList();
+          html += `<h2>${inline(trimmed.slice(3))}</h2>`;
+        } else if (trimmed.startsWith("# ")) {
+          closeList();
+          html += `<h1>${inline(trimmed.slice(2))}</h1>`;
+        } else if (trimmed.startsWith("&gt; ")) {
+          closeList();
+          html += `<blockquote>${inline(trimmed.slice(5))}</blockquote>`;
+        } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+          if (listType !== "ul") {
+            closeList();
+            html += "<ul>";
+            listType = "ul";
+          }
+          html += `<li>${inline(trimmed.slice(2))}</li>`;
+        } else if (/^\d+\.\s+/.test(trimmed)) {
+          if (listType !== "ol") {
+            closeList();
+            html += "<ol>";
+            listType = "ol";
+          }
+          html += `<li>${inline(trimmed.replace(/^\d+\.\s+/, ""))}</li>`;
+        } else {
+          closeList();
+          html += `<p>${inline(trimmed)}</p>`;
+        }
+      }
+
+      if (inCode) {
+        html += `<pre><code>${codeLines.join("\n")}</code></pre>`;
+      }
+      closeList();
+      return html;
+    }
+
+    function annotateTree(node, parentPath = "") {
+      const nodePath = parentPath ? `${parentPath}/${node.name}` : node.name;
+      node.path = nodePath;
+      if (node.type === "folder") {
+        node.children = (node.children || []).map(c => annotateTree(c, nodePath));
+        node.children.sort((a, b) => {
+          if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
+          return a.name.localeCompare(b.name);
+        });
+      } else {
+        node.ext = getExt(node.name);
+        node.fileType = inferFileType(node.name, node.fileType);
+        node.url = resolveUrl(node.url);
+      }
+      return node;
+    }
+
+    function calcTotalBytes(node) {
+      if (node.type === "file") return node.size || 0;
+      return (node.children || []).reduce((sum, c) => sum + calcTotalBytes(c), 0);
+    }
+
+    function updateStorageUI() {
+      const total = calcTotalBytes(state.tree);
+      const tenGb = 10 * 1024 * 1024 * 1024;
+      const pct = Math.max(1, Math.min(100, (total / tenGb) * 100));
+      document.getElementById("storageValue").textContent = `${formatSize(total) || "0 B"} / 10 GB`;
+      document.getElementById("storageBar").style.width = `${pct.toFixed(1)}%`;
+    }
+
+    async function loadAtlantisData() {
+      state.loading = true;
+      state.error = null;
+      renderAll();
+      try {
+        const res = await fetch(`${API_BASE}/api/tree`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.tree = annotateTree(data.tree || { name: "content", type: "folder", readme: null, children: [] });
+        state.contacts = Array.isArray(data.contacts) ? data.contacts : [];
+        if (!findNodeByPath(state.tree, state.currentPath)) {
+          state.currentPath = "content";
+        }
+        state.expandedPaths.add("content");
+        updateStorageUI();
+      } catch (err) {
+        state.error = err.message || "Network error";
+      } finally {
+        state.loading = false;
+        renderAll();
+      }
+    }
+
+    function getFolderIcon(open) {
+      return open
+        ? `<svg class="w-4 h-4 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v1H2V6zm0 4h20l-1.6 8.2A2 2 0 0 1 18.44 20H5.56a2 2 0 0 1-1.96-1.8L2 10z"/></svg>`
+        : `<svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>`;
+    }
+
+    function getFileIcon(fileType) {
+      if (fileType === "video") return `<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.55-2.27A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.89L15 14M5 18h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/></svg>`;
+      if (fileType === "svg" || fileType === "image") return `<svg class="w-5 h-5 ${fileType === "image" ? "text-cyan-400" : "text-purple-400"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.58-4.58a2 2 0 0 1 2.83 0L16 16m-2-2l1.58-1.58a2 2 0 0 1 2.83 0L20 14M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>`;
+      if (fileType === "pptx") return `<svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 14v4m-4 0h8"/></svg>`;
+      if (fileType === "md") return `<svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM7 15V9l3 3 3-3v6M17 9v6m0 0l-2-2m2 2l2-2"/></svg>`;
+      return `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 0 0 2-2V9.41a1 1 0 0 0-.29-.7l-5.41-5.42A1 1 0 0 0 12.59 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 3v6h6"/></svg>`;
+    }
+
+    function findNodeByPath(node, targetPath) {
+      if (node.path === targetPath) return node;
+      if (node.children) {
+        for (const child of node.children) {
+          const found = findNodeByPath(child, targetPath);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function flattenSearch(node, query, results = []) {
+      const q = query.toLowerCase();
+      if (node.path !== "content") {
+        const readmeText = typeof node.readme === "string" ? node.readme : "";
+        if (`${node.name} ${readmeText}`.toLowerCase().includes(q)) {
+          results.push(node);
+        }
+      }
+      if (node.children) {
+        for (const child of node.children) {
+          flattenSearch(child, query, results);
+        }
+      }
+      return results;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast(t("copied"))).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(t("copied"));
+      } catch {
+        showToast(t("copyFailed"));
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyLanguage() {
+      const isRtl = state.lang === "ar";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+
+      document.getElementById("langToggleBtn").textContent = t("toggleLang");
+      document.getElementById("syncBtn").textContent = t("sync");
+      document.getElementById("globalSearch").placeholder = t("searchPlaceholder");
+      document.getElementById("globalSearchMobile").placeholder = t("searchPlaceholder");
+      document.getElementById("sidebarTreeTitle").textContent = t("treeTitle");
+      document.getElementById("collapseSidebarBtn").textContent = t("hide");
+      document.getElementById("storageLabel").textContent = t("storage");
+      document.getElementById("sidebarOwnerRole").textContent = t("ownerRole");
+      document.getElementById("readmeAutoNote").textContent = t("readmeAuto");
+      document.getElementById("searchPrefix").textContent = t("searchPrefix");
+      document.getElementById("resetSearchBtn").textContent = t("clear");
+      document.getElementById("contactsHeading").querySelector("span").textContent = t("contactsTitle");
+      document.getElementById("modalCopyBtn").textContent = t("copyUrl");
+      document.getElementById("modalOpenRaw").textContent = t("open");
+      document.getElementById("profileModalTag").textContent = t("creatorTag");
+
+      document.getElementById("tabMaterials").textContent = t("files");
+      document.getElementById("tabContacts").textContent = t("contacts");
+      document.getElementById("tabMaterialsMobile").textContent = t("files");
+      document.getElementById("tabContactsMobile").textContent = t("contacts");
+
+      document.getElementById("bnavFilesLabel").textContent = t("files");
+      document.getElementById("bnavTreeLabel").textContent = t("treeShort");
+      document.getElementById("bnavSearchLabel").textContent = t("searchShort");
+      document.getElementById("bnavContactsLabel").textContent = t("contacts");
+
+      const sidebar = document.getElementById("sidebar");
+      if (!sidebar.dataset.open) {
+        sidebar.classList.toggle("-translate-x-full", !isRtl);
+        sidebar.classList.toggle("translate-x-full", isRtl);
+      }
+
+      updateTabsUI();
+      renderAll();
+    }
+
+    function openMobileDrawer() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.dataset.open = "1";
+      sidebar.classList.remove("-translate-x-full", "translate-x-full");
+      document.getElementById("sidebarOverlay").classList.remove("hidden");
+      updateBottomNavActive("tree");
+    }
+
+    function closeMobileDrawer() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.dataset.open = "";
+      if (state.lang === "ar") {
+        sidebar.classList.add("translate-x-full");
+        sidebar.classList.remove("-translate-x-full");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        sidebar.classList.remove("translate-x-full");
+      }
+      document.getElementById("sidebarOverlay").classList.add("hidden");
+      updateBottomNavActive(state.activeTab === "contacts" ? "contacts" : "files");
+    }
+
+    function updateBottomNavActive(tab) {
+      document.getElementById("bnavFiles").classList.toggle("active", tab === "files");
+      document.getElementById("bnavTree").classList.toggle("active", tab === "tree");
+      document.getElementById("bnavSearch").classList.toggle("active", tab === "search");
+      document.getElementById("bnavContacts").classList.toggle("active", tab === "contacts");
+    }
+
+    function renderTreeNode(node, depth = 0) {
+      if (node.type !== "folder") return "";
+      const isExpanded = state.expandedPaths.has(node.path);
+      const isActive = state.currentPath === node.path && state.activeTab === "materials";
+      const hasSubfolders = (node.children || []).some(c => c.type === "folder");
+      const padProp = state.lang === "ar" ? "padding-right" : "padding-left";
+      const chevronRot = isExpanded ? "rotate-90" : (state.lang === "ar" ? "rotate-180" : "");
+
+      const row = `
+        <div style="${padProp}:${depth * 12}px">
+          <div class="group flex items-center gap-1.5 px-2 py-2 rounded-lg cursor-pointer transition ${isActive ? "bg-cyan-400/15 text-cyan-300 border border-cyan-400/35" : "text-slate-300 hover:bg-white/5 border border-transparent"}" data-folder-path="${escapeHtml(node.path)}">
+            <button class="w-4 h-4 flex items-center justify-center text-slate-500 hover:text-white ${hasSubfolders ? "" : "invisible"}" data-toggle-path="${escapeHtml(node.path)}" aria-label="Toggle">
+              <svg class="w-3 h-3 transition-transform ${chevronRot}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            ${getFolderIcon(isExpanded)}
+            <span class="truncate text-xs font-semibold">${escapeHtml(node.name)}</span>
+          </div>
+        </div>
+      `;
+
+      let childrenHtml = "";
+      if (isExpanded && node.children) {
+        childrenHtml = node.children.filter(c => c.type === "folder").map(c => renderTreeNode(c, depth + 1)).join("");
+      }
+      return row + childrenHtml;
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById("treeContainer");
+      container.innerHTML = renderTreeNode(state.tree, 0);
+
+      container.querySelectorAll("[data-toggle-path]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const p = btn.getAttribute("data-toggle-path");
+          if (state.expandedPaths.has(p)) state.expandedPaths.delete(p);
+          else state.expandedPaths.add(p);
+          renderSidebar();
+        });
+      });
+
+      container.querySelectorAll("[data-folder-path]").forEach(el => {
+        el.addEventListener("click", () => {
+          state.activeTab = "materials";
+          state.currentPath = el.getAttribute("data-folder-path");
+          state.expandedPaths.add(state.currentPath);
+          state.searchQuery = "";
+          syncSearchInputs("");
+          pushNavState();
+          updateTabsUI();
+          renderAll();
+          closeMobileDrawer();
+        });
+      });
+    }
+
+    function renderBreadcrumb() {
+      const upBtn = document.getElementById("upFolderBtn");
+      upBtn.classList.toggle("hidden", state.currentPath === "content");
+
+      const bc = document.getElementById("breadcrumb");
+      const parts = state.currentPath.split("/");
+      let html = `<span class="text-slate-500">${escapeHtml(BUCKET_NAME)}</span>`;
+      let accum = "";
+      parts.forEach((part, idx) => {
+        accum = idx === 0 ? part : `${accum}/${part}`;
+        const isLast = idx === parts.length - 1;
+        html += `<span class="text-slate-600">/</span>`;
+        html += `<button class="hover:text-cyan-300 transition ${isLast ? "text-cyan-300 font-semibold" : "text-slate-300"}" data-bc-path="${escapeHtml(accum)}">${escapeHtml(part)}</button>`;
+      });
+      bc.innerHTML = html;
+
+      bc.querySelectorAll("[data-bc-path]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentPath = btn.getAttribute("data-bc-path");
+          state.searchQuery = "";
+          syncSearchInputs("");
+          pushNavState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderReadme(folderNode) {
+      const banner = document.getElementById("readmeBanner");
+      const content = document.getElementById("readmeContent");
+      const toggleBtn = document.getElementById("toggleReadmeBtn");
+      if (state.loading || state.error || !folderNode || !folderNode.readme || state.searchQuery.trim()) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      toggleBtn.textContent = state.readmeCollapsed ? t("expand") : t("collapse");
+      if (state.readmeCollapsed) {
+        content.classList.add("hidden");
+      } else {
+        content.classList.remove("hidden");
+        content.innerHTML = parseMarkdown(folderNode.readme);
+      }
+    }
+
+    function renderItems() {
+      const container = document.getElementById("itemsContainer");
+      const countBadge = document.getElementById("itemCountBadge");
+      const searchSummary = document.getElementById("searchSummary");
+      const searchTermDisplay = document.getElementById("searchTermDisplay");
+
+      if (state.loading) {
+        container.className = "";
+        container.innerHTML = `<div class="glass-card rounded-2xl p-10 text-center text-cyan-300 text-sm font-mono animate-pulse">${t("loading")}</div>`;
+        countBadge.textContent = "...";
+        return;
+      }
+
+      if (state.error) {
+        container.className = "";
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-10 text-center space-y-3 border-rose-500/30">
+            <div class="text-rose-300 font-bold text-base">${t("errorTitle")}</div>
+            <div class="text-xs font-mono text-slate-400 dir-ltr">${escapeHtml(state.error)}</div>
+            <button id="retryLoadBtn" class="px-4 py-2 rounded-xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-mono hover:bg-cyan-400/25">${t("retry")}</button>
+          </div>
+        `;
+        document.getElementById("retryLoadBtn").onclick = loadAtlantisData;
+        countBadge.textContent = "0";
+        return;
+      }
+
+      let items = [];
+      if (state.searchQuery.trim()) {
+        items = flattenSearch(state.tree, state.searchQuery.trim());
+        searchSummary.classList.remove("hidden");
+        searchSummary.classList.add("flex");
+        searchTermDisplay.textContent = `"${state.searchQuery.trim()}"`;
+      } else {
+        const folder = findNodeByPath(state.tree, state.currentPath);
+        items = folder && folder.children ? folder.children : [];
+        searchSummary.classList.add("hidden");
+        searchSummary.classList.remove("flex");
+      }
+
+      countBadge.textContent = `${items.length} ${items.length === 1 ? t("itemsSingular") : t("itemsPlural")}`;
+
+      if (items.length === 0) {
+        container.className = "";
+        const isRootEmpty = !state.searchQuery.trim() && state.currentPath === "content" && (state.tree.children || []).length === 0;
+        container.innerHTML = isRootEmpty
+          ? `<div class="glass-card rounded-2xl p-10 text-center space-y-2">
+               <div class="text-cyan-300 font-bold text-base">${t("emptyBucket")}</div>
+               <div class="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">${t("emptyHint")}</div>
+             </div>`
+          : `<div class="glass-card rounded-2xl p-10 text-center text-slate-400 text-sm">${t("noItems")}</div>`;
+        return;
+      }
+
+      if (state.viewMode === "grid") {
+        container.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
+        container.innerHTML = items.map(item => {
+          if (item.type === "folder") {
+            const subCount = (item.children || []).length;
+            return `
+              <div class="glass-card rounded-2xl p-4 cursor-pointer transition hover:-translate-y-0.5 flex flex-col gap-3" data-open-folder="${escapeHtml(item.path)}">
+                <div class="flex items-start justify-between">
+                  <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center">
+                    ${getFolderIcon(false)}
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-amber-400/10 text-amber-300 border border-amber-400/30">${t("sectionTag")}</span>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-white truncate">${escapeHtml(item.name)}</h4>
+                  <p class="text-xs font-mono text-slate-400 mt-1">${subCount} ${subCount === 1 ? t("itemsSingular") : t("itemsPlural")}${item.readme ? " · README.md" : ""}</p>
+                </div>
+              </div>
+            `;
+          }
+          const meta = EXT_META[item.ext] || EXT_META[item.fileType] || EXT_META.other;
+          return `
+            <div class="glass-card rounded-2xl p-4 cursor-pointer transition hover:-translate-y-0.5 flex flex-col gap-3" data-open-file="${escapeHtml(item.path)}">
+              <div class="flex items-start justify-between">
+                <div class="w-10 h-10 rounded-xl ${meta.bg} border ${meta.border} flex items-center justify-center">
+                  ${getFileIcon(item.fileType)}
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono ${meta.bg} ${meta.color} border ${meta.border}">${meta.label}</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h4 class="font-semibold text-sm text-white truncate" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</h4>
+                <p class="text-xs font-mono text-slate-400 mt-1 dir-ltr">${formatSize(item.size)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/5 text-[11px] font-mono text-slate-500">
+                <span class="dir-ltr">${formatDate(item.uploaded)}</span>
+                <span class="text-cyan-300 font-semibold">${t("preview")}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        container.className = "glass-card rounded-2xl overflow-hidden divide-y divide-white/5";
+        container.innerHTML = items.map(item => {
+          if (item.type === "folder") {
+            return `
+              <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-white/5 cursor-pointer transition" data-open-folder="${escapeHtml(item.path)}">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${getFolderIcon(false)}
+                  <span class="text-sm font-semibold text-white truncate">${escapeHtml(item.name)}</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0 text-xs font-mono text-slate-400">
+                  <span class="hidden sm:inline px-2 py-0.5 rounded bg-amber-400/10 text-amber-300 border border-amber-400/30">${t("folderTag")}</span>
+                  <span>${(item.children || []).length}</span>
+                </div>
+              </div>
+            `;
+          }
+          const meta = EXT_META[item.ext] || EXT_META[item.fileType] || EXT_META.other;
+          return `
+            <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-white/5 cursor-pointer transition" data-open-file="${escapeHtml(item.path)}">
+              <div class="flex items-center gap-3 min-w-0">
+                ${getFileIcon(item.fileType)}
+                <span class="text-sm text-white truncate">${escapeHtml(item.name)}</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 text-xs font-mono text-slate-400 dir-ltr">
+                <span class="hidden sm:inline px-2 py-0.5 rounded ${meta.bg} ${meta.color} border ${meta.border}">${meta.label}</span>
+                <span class="hidden md:inline">${formatDate(item.uploaded)}</span>
+                <span class="w-16 text-right">${formatSize(item.size)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      container.querySelectorAll("[data-open-folder]").forEach(el => {
+        el.addEventListener("click", () => {
+          state.currentPath = el.getAttribute("data-open-folder");
+          state.expandedPaths.add(state.currentPath);
+          state.searchQuery = "";
+          syncSearchInputs("");
+          pushNavState();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll("[data-open-file]").forEach(el => {
+        el.addEventListener("click", () => {
+          const file = findNodeByPath(state.tree, el.getAttribute("data-open-file"));
+          if (file) openPreviewModal(file);
+        });
+      });
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById("contactsGrid");
+      const badge = document.getElementById("contactsCountBadge");
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.contacts.filter(c => {
+        if (!q) return true;
+        return JSON.stringify(c).toLowerCase().includes(q);
+      });
+
+      badge.textContent = `${filtered.length} ${filtered.length === 1 ? t("itemsSingular") : t("itemsPlural")}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-slate-400 text-sm">${t("noContacts")}</div>`;
+        return;
+      }
+
+      const channelStyle = {
+        email: "bg-cyan-400/10 text-cyan-300 border-cyan-400/30",
+        whatsapp: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
+        telegram: "bg-sky-500/10 text-sky-300 border-sky-500/30",
+        phone: "bg-amber-400/10 text-amber-300 border-amber-400/30",
+        linkedin: "bg-blue-500/10 text-blue-300 border-blue-500/30",
+        youtube: "bg-rose-500/10 text-rose-300 border-rose-500/30",
+        github: "bg-white/10 text-white border-white/20"
+      };
+
+      grid.innerHTML = filtered.map((c, idx) => {
+        const name = pickText(c.name) || "Unknown";
+        const role = pickText(c.role);
+        const subject = pickText(c.subject);
+        const info = pickText(c.info);
+        const initials = c.initials || name.trim().slice(0, 2).toUpperCase();
+        const links = c.links && typeof c.links === "object" ? Object.entries(c.links) : [];
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4 transition hover:-translate-y-0.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-amber-400/15 border border-cyan-400/35 flex items-center justify-center font-mono font-bold text-cyan-200 shrink-0">${escapeHtml(initials)}</div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-white truncate">${escapeHtml(name)}</h3>
+                  <p class="text-xs text-slate-400 truncate">${escapeHtml(role)}</p>
+                </div>
+              </div>
+              <button data-json-idx="${idx}" class="px-2 py-1 rounded-md text-[10px] font-mono bg-white/5 hover:bg-cyan-400/15 text-cyan-300 border border-white/10 shrink-0">${t("rawJson")}</button>
+            </div>
+            ${subject ? `<div><span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-400/10 text-amber-300 border border-amber-400/30">${escapeHtml(subject)}</span></div>` : ""}
+            ${info ? `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed flex-1">${escapeHtml(info)}</p>` : '<div class="flex-1"></div>'}
+            ${links.length ? `<div class="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+              ${links.map(([k, v]) => {
+          const href = normalizeContactLink(k, v);
+          const isExternal = /^https?:/i.test(href);
+          return `<a href="${escapeHtml(href)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ""} class="px-2.5 py-1 rounded-lg text-[11px] font-mono border capitalize transition hover:brightness-125 ${channelStyle[k.toLowerCase()] || "bg-white/5 text-slate-200 border-white/10"}">${escapeHtml(k)}</a>`;
+        }).join("")}
+            </div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-json-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const contact = filtered[Number(btn.getAttribute("data-json-idx"))];
+          if (contact) openContactModal(contact);
+        });
+      });
+    }
+
+    function openContactModal(c) {
+      const name = pickText(c.name) || "Unknown";
+      const role = pickText(c.role);
+      const subject = pickText(c.subject);
+      const info = pickText(c.info);
+      const initials = c.initials || name.trim().slice(0, 2).toUpperCase();
+      const links = c.links && typeof c.links === "object" ? Object.entries(c.links) : [];
+
+      document.getElementById("contactModalFile").textContent = `contacts/${c.file || "card.json"}`;
+      document.getElementById("contactModalBody").innerHTML = `
+        <div class="glass-card rounded-xl p-5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center font-mono font-bold text-cyan-200">${escapeHtml(initials)}</div>
+            <div>
+              <h4 class="font-bold text-white">${escapeHtml(name)}</h4>
+              <p class="text-xs text-slate-400">${escapeHtml(role)}</p>
+            </div>
+          </div>
+          ${subject ? `<span class="self-start px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-400/10 text-amber-300 border border-amber-400/30">${escapeHtml(subject)}</span>` : ""}
+          ${info ? `<p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(info)}</p>` : ""}
+          ${links.length ? `<div class="flex flex-wrap gap-2 mt-auto pt-2 border-t border-white/10">
+            ${links.map(([k, v]) => {
+        const href = normalizeContactLink(k, v);
+        const isExternal = /^https?:/i.test(href);
+        return `<a href="${escapeHtml(href)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ""} class="px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 hover:bg-cyan-400/15 text-cyan-300 border border-white/10 capitalize">${escapeHtml(k)}</a>`;
+      }).join("")}
+          </div>` : ""}
+        </div>
+        <div class="rounded-xl bg-[#0B0E14] border border-white/10 p-4 flex flex-col dir-ltr">
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+            <span>Raw R2 JSON</span>
+            <span class="text-emerald-400">200 OK</span>
+          </div>
+          <pre class="text-xs font-mono text-cyan-200 overflow-x-auto leading-relaxed">${escapeHtml(JSON.stringify(c, null, 2))}</pre>
+        </div>
+      `;
+      document.getElementById("contactModal").classList.remove("hidden");
+    }
+
+    function openProfileModal() {
+      document.getElementById("profileModalBody").innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400/25 to-amber-400/25 border border-cyan-400/50 flex items-center justify-center font-mono font-bold text-2xl text-cyan-200 shrink-0">${OWNER.initials}</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-lg font-extrabold text-white">${OWNER.name}</h3>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-cyan-400/15 text-cyan-300 border border-cyan-400/35">${OWNER.handle}</span>
+            </div>
+            <p class="text-xs text-amber-300 font-semibold mt-0.5">${t("roleLabel")}</p>
+            <p class="text-xs text-slate-400 mt-0.5">${t("uniLabel")}</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed bg-[#161B26]/80 border border-white/10 rounded-xl p-4">${t("creatorBio")}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="${OWNER.github}" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/40 text-center text-xs font-mono text-white transition">GitHub</a>
+          <a href="${OWNER.portfolio}" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-amber-400/15 border border-white/10 hover:border-amber-400/40 text-center text-xs font-mono text-amber-300 transition">Portfolio</a>
+          <a href="${OWNER.email}" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-500/40 text-center text-xs font-mono text-emerald-300 transition">Email</a>
+        </div>
+      `;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function openPreviewModal(file) {
+      const meta = EXT_META[file.ext] || EXT_META[file.fileType] || EXT_META.other;
+      const safeUrl = sanitizeHref(file.url);
+      const badge = document.getElementById("modalTypeBadge");
+      badge.className = `px-2 py-0.5 rounded text-[11px] font-mono uppercase shrink-0 ${meta.bg} ${meta.color} border ${meta.border}`;
+      badge.textContent = meta.label;
+      document.getElementById("modalFileName").textContent = file.name;
+      document.getElementById("modalFilePath").textContent = `${file.key || file.path} · ${formatSize(file.size)}`;
+      document.getElementById("modalCopyBtn").onclick = () => copyText(safeUrl);
+      document.getElementById("modalOpenRaw").href = safeUrl;
+
+      const body = document.getElementById("modalBody");
+
+      if (file.fileType === "video") {
+        body.innerHTML = `
+          <div class="rounded-2xl overflow-hidden bg-black border border-white/10 flex items-center justify-center">
+            <video src="${escapeHtml(safeUrl)}" controls autoplay playsinline class="w-full max-h-[75vh]"></video>
+          </div>
+        `;
+      } else if (file.fileType === "svg" || file.fileType === "image") {
+        state.svgZoom = 1;
+        state.svgLightBg = false;
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 glass-card rounded-xl px-3 py-2 dir-ltr">
+              <div class="flex items-center gap-2">
+                <button id="zoomOutBtn" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-xs font-mono text-white">−</button>
+                <span id="zoomLabel" class="text-xs font-mono text-cyan-300 w-12 text-center">100%</span>
+                <button id="zoomInBtn" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-xs font-mono text-white">+</button>
+                <button id="zoomResetBtn" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-xs font-mono text-slate-300">${t("reset")}</button>
+              </div>
+              <button id="toggleCanvasBg" class="px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-xs font-mono text-purple-200">${t("gridBg")}</button>
+            </div>
+            <div id="svgCanvas" class="checker-dark rounded-2xl border border-white/10 min-h-[300px] max-h-[70vh] flex items-center justify-center overflow-auto p-4">
+              <img id="previewImg" src="${escapeHtml(safeUrl)}" alt="${escapeHtml(file.name)}" class="max-w-full max-h-[64vh] object-contain transition-transform duration-150" style="transform:scale(1)" />
+            </div>
+          </div>
+        `;
+        const applyZoom = () => {
+          document.getElementById("previewImg").style.transform = `scale(${state.svgZoom})`;
+          document.getElementById("zoomLabel").textContent = `${Math.round(state.svgZoom * 100)}%`;
+        };
+        document.getElementById("zoomInBtn").onclick = () => { state.svgZoom = Math.min(3, +(state.svgZoom + 0.25).toFixed(2)); applyZoom(); };
+        document.getElementById("zoomOutBtn").onclick = () => { state.svgZoom = Math.max(0.5, +(state.svgZoom - 0.25).toFixed(2)); applyZoom(); };
+        document.getElementById("zoomResetBtn").onclick = () => { state.svgZoom = 1; applyZoom(); };
+        document.getElementById("toggleCanvasBg").onclick = () => {
+          const canvas = document.getElementById("svgCanvas");
+          state.svgLightBg = !state.svgLightBg;
+          canvas.classList.toggle("checker-dark", !state.svgLightBg);
+          canvas.classList.toggle("checker-light", state.svgLightBg);
+        };
+      } else if (file.fileType === "pdf") {
+        body.innerHTML = `<iframe src="${escapeHtml(safeUrl)}" class="w-full h-[75vh] rounded-xl bg-white border-0" title="${escapeHtml(file.name)}"></iframe>`;
+      } else if (file.fileType === "md") {
+        body.innerHTML = `<div class="text-slate-400 text-sm font-mono p-4">${t("loading")}</div>`;
+        fetch(safeUrl)
+          .then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.text();
+          })
+          .then(txt => {
+            body.innerHTML = `<div class="max-w-3xl mx-auto readme-body text-sm">${parseMarkdown(txt)}</div>`;
+          })
+          .catch(() => {
+            body.innerHTML = `<div class="text-rose-300 text-sm p-4">${t("loadFailed")}</div>`;
+          });
+      } else {
+        body.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center space-y-4 max-w-lg mx-auto my-6">
+            <div class="w-14 h-14 mx-auto rounded-2xl ${meta.bg} border ${meta.border} flex items-center justify-center">${getFileIcon(file.fileType)}</div>
+            <div>
+              <div class="text-white font-bold text-base">${escapeHtml(file.name)}</div>
+              <div class="text-xs font-mono text-slate-400 mt-1 dir-ltr">${formatSize(file.size)}</div>
+            </div>
+            ${file.fileType === "pptx" ? `<p class="text-xs sm:text-sm text-slate-300">${t("pptxNote")}</p>` : ""}
+            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" download class="inline-block px-5 py-2.5 rounded-xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold hover:bg-cyan-400/25">${t("download")}</a>
+          </div>
+        `;
+      }
+
+      pushNavState();
+      document.getElementById("previewModal").classList.remove("hidden");
+    }
+
+    function closePreviewModal() {
+      document.getElementById("modalBody").innerHTML = "";
+      document.getElementById("previewModal").classList.add("hidden");
+    }
+
+    function updateTabsUI() {
+      const isMat = state.activeTab === "materials";
+      const activeDesk = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-cyan-400/15 text-cyan-300 border border-cyan-400/40";
+      const idleDesk = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white border border-transparent";
+      const activeMob = "py-2 rounded-lg text-xs font-semibold transition bg-cyan-400/15 text-cyan-300 border border-cyan-400/40";
+      const idleMob = "py-2 rounded-lg text-xs font-semibold transition text-slate-400 border border-transparent";
+
+      document.getElementById("tabMaterials").className = isMat ? activeDesk : idleDesk;
+      document.getElementById("tabContacts").className = isMat ? idleDesk : activeDesk;
+      document.getElementById("tabMaterialsMobile").className = isMat ? activeMob : idleMob;
+      document.getElementById("tabContactsMobile").className = isMat ? idleMob : activeMob;
+
+      updateBottomNavActive(isMat ? "files" : "contacts");
+
+      document.getElementById("explorerView").classList.toggle("hidden", !isMat);
+      document.getElementById("contactsView").classList.toggle("hidden", isMat);
+    }
+
+    function syncSearchInputs(val) {
+      document.getElementById("globalSearch").value = val;
+      document.getElementById("globalSearchMobile").value = val;
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !val);
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderBreadcrumb();
+      renderReadme(findNodeByPath(state.tree, state.currentPath));
+      renderItems();
+      renderContacts();
+    }
+
+    document.getElementById("tabMaterials").onclick = () => { state.activeTab = "materials"; pushNavState(); updateTabsUI(); renderAll(); };
+    document.getElementById("tabContacts").onclick = () => { state.activeTab = "contacts"; pushNavState(); updateTabsUI(); renderAll(); };
+    document.getElementById("tabMaterialsMobile").onclick = () => { state.activeTab = "materials"; pushNavState(); updateTabsUI(); renderAll(); };
+    document.getElementById("tabContactsMobile").onclick = () => { state.activeTab = "contacts"; pushNavState(); updateTabsUI(); renderAll(); };
+
+    document.getElementById("upFolderBtn").onclick = () => {
+      if (state.currentPath && state.currentPath !== "content") {
+        const parts = state.currentPath.split("/");
+        parts.pop();
+        state.currentPath = parts.join("/") || "content";
+        pushNavState();
+        renderAll();
+      }
+    };
+
+    document.getElementById("bnavFiles").onclick = () => {
+      state.activeTab = "materials";
+      state.currentPath = "content";
+      state.searchQuery = "";
+      syncSearchInputs("");
+      closeMobileDrawer();
+      updateTabsUI();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.getElementById("bnavTree").onclick = () => {
+      if (document.getElementById("sidebar").dataset.open === "1") closeMobileDrawer();
+      else openMobileDrawer();
+    };
+
+    document.getElementById("bnavSearch").onclick = () => {
+      closeMobileDrawer();
+      updateBottomNavActive("search");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const searchEl = document.getElementById("globalSearchMobile");
+      setTimeout(() => searchEl.focus(), 120);
+    };
+
+    document.getElementById("bnavContacts").onclick = () => {
+      state.activeTab = "contacts";
+      closeMobileDrawer();
+      pushNavState();
+      updateTabsUI();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.getElementById("syncBtn").onclick = loadAtlantisData;
+
+    document.getElementById("langToggleBtn").onclick = () => {
+      state.lang = state.lang === "en" ? "ar" : "en";
+      applyLanguage();
+    };
+
+    document.getElementById("headerProfileBtn").onclick = openProfileModal;
+    document.getElementById("sidebarProfileCard").onclick = () => { closeMobileDrawer(); openProfileModal(); };
+    document.getElementById("closeProfileBtn").onclick = () => document.getElementById("profileModal").classList.add("hidden");
+    document.getElementById("profileModal").addEventListener("click", (e) => {
+      if (e.target.id === "profileModal") document.getElementById("profileModal").classList.add("hidden");
+    });
+
+    document.getElementById("gridViewBtn").onclick = () => {
+      state.viewMode = "grid";
+      document.getElementById("gridViewBtn").className = "p-1.5 rounded bg-cyan-400/15 text-cyan-300";
+      document.getElementById("listViewBtn").className = "p-1.5 rounded text-slate-400 hover:text-white";
+      renderItems();
+    };
+    document.getElementById("listViewBtn").onclick = () => {
+      state.viewMode = "list";
+      document.getElementById("listViewBtn").className = "p-1.5 rounded bg-cyan-400/15 text-cyan-300";
+      document.getElementById("gridViewBtn").className = "p-1.5 rounded text-slate-400 hover:text-white";
+      renderItems();
+    };
+
+    const handleSearch = (e) => {
+      state.searchQuery = e.target.value;
+      syncSearchInputs(state.searchQuery);
+      renderReadme(findNodeByPath(state.tree, state.currentPath));
+      renderItems();
+      renderContacts();
+    };
+    document.getElementById("globalSearch").addEventListener("input", handleSearch);
+    document.getElementById("globalSearchMobile").addEventListener("input", handleSearch);
+
+    document.getElementById("clearSearchBtn").onclick = () => { state.searchQuery = ""; syncSearchInputs(""); renderAll(); };
+    document.getElementById("resetSearchBtn").onclick = () => { state.searchQuery = ""; syncSearchInputs(""); renderAll(); };
+
+    document.getElementById("toggleReadmeBtn").onclick = () => {
+      state.readmeCollapsed = !state.readmeCollapsed;
+      renderReadme(findNodeByPath(state.tree, state.currentPath));
+    };
+
+    document.getElementById("closePreviewBtn").onclick = closePreviewModal;
+    document.getElementById("previewModal").addEventListener("click", (e) => {
+      if (e.target.id === "previewModal") closePreviewModal();
+    });
+
+    document.getElementById("closeContactBtn").onclick = () => document.getElementById("contactModal").classList.add("hidden");
+    document.getElementById("contactModal").addEventListener("click", (e) => {
+      if (e.target.id === "contactModal") document.getElementById("contactModal").classList.add("hidden");
+    });
+
+    document.getElementById("mobileMenuBtn").onclick = openMobileDrawer;
+    document.getElementById("closeDrawerBtn").onclick = closeMobileDrawer;
+    document.getElementById("sidebarOverlay").onclick = closeMobileDrawer;
+
+    document.getElementById("collapseSidebarBtn").onclick = () => {
+      document.getElementById("sidebar").classList.add("md:hidden");
+      document.getElementById("reopenSidebarBtn").classList.remove("hidden");
+    };
+    document.getElementById("reopenSidebarBtn").onclick = () => {
+      document.getElementById("sidebar").classList.remove("md:hidden");
+      document.getElementById("reopenSidebarBtn").classList.add("hidden");
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        handleInAppBack();
+      }
+    });
+
+    initHistoryGuard();
+    applyLanguage();
+    loadAtlantisData();
+  </script>
+</body>
+
+</html>
