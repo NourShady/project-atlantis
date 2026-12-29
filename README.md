@@ -2,7 +2,7 @@
 
 A permanent, zero-cost study materials archive built for the **Faculty of Computers and Information, Mansoura University**, powered by **Cloudflare Pages**, **Cloudflare Workers**, and **Cloudflare R2**.
 
-> **Live Demo:** ([https://your-project.pages.dev](https://project-atlantis.pages.dev/)) *(replace with your deployed Cloudflare Pages URL)*
+> **Live Demo:** ([https://project-atlantis.pages.dev/](https://project-atlantis.pages.dev/)) *(replace with your deployed Cloudflare Pages URL)*
 
 ---
 
