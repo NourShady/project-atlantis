@@ -1,0 +1,7 @@
+name = "atlantis-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "ATLANTIS_BUCKET"
+bucket_name = "YOUR_BUCKET_NAME"
